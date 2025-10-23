@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công cụ minh họa giải phương trình bậc nhất</title>
+  <!-- Nếu offline, thay bằng file math.min.js cục bộ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.min.js"></script>
+
+  <style>
+    :root { --blue:#0b7dda; --bg:#f5fbff; --card:#fff; }
+    *{box-sizing:border-box}
+    body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);margin:0;color:#111}
+    header{display:flex;align-items:center;gap:16px;background:var(--blue);color:#fff;padding:18px}
+    .logo{width:80px;height:80px;object-fit:contain;border-radius:8px;background:#fff;padding:6px}
+    .title h1{margin:0;font-size:1.4rem}
+    .title .subtitle{margin:4px 0 0;font-size:0.95rem;opacity:0.95}
+    main{max-width:960px;margin:20px auto;padding:12px}
+    .card{background:var(--card);padding:16px;border-radius:10px;border:1px solid #e6f0fa;box-shadow:0 1px 6px rgba(0,0,0,0.04)}
+    label{display:block;margin-bottom:8px;font-weight:600}
+    input#equation{width:100%;padding:10px;border-radius:8px;border:1px solid #cfe6fb;font-size:1rem}
+    .controls{margin-top:10px}
+    button{background:var(--blue);color:#fff;border:none;padding:10px 14px;border-radius:8px;font-size:0.95rem;cursor:pointer;margin-right:8px}
+    #nextStep{background:#1b9a4a;display:none}
+    #showAll{background:#ff8c00;display:none}
+    .result{margin-top:14px;background:#f7fbff;border-left:4px solid var(--blue);padding:14px;border-radius:6px;white-space:pre-line;min-height:80px}
+    pre{font-family:Consolas,monospace}
+    footer{text-align:center;margin-top:16px;color:#666;font-size:0.9rem}
+    code{background:#eef8ff;padding:2px 6px;border-radius:4px}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logopng.png" class="logo" alt="Logo" onerror="this.style.display='none'">
+    <div class="title">
+      <h1>Công cụ minh họa giải phương trình bậc nhất</h1>
+      <div class="subtitle">Phiên bản sư phạm — có kiểm tra từng bước</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <label for="equation">Nhập phương trình (1 ẩn x). Ví dụ: <code>2(x+2)/3 = 7/2 - 9(x-3)</code></label>
+      <input id="equation" placeholder="Ví dụ: 2(x+2)/3 = 7/2 - 9(x-3)">
+      <div class="controls">
+        <button id="solveButton">Giải phương trình</button>
+        <button id="nextStep">Hiện bước kế tiếp</button>
+        <button id="showAll">Hiện tất cả</button>
+        <button id="clearButton">Xóa</button>
+      </div>
+      <div id="steps" class="result"></div>
+    </section>
+  </main>
+
+  <footer>© 2025 — Ứng dụng minh họa giải phương trình | Tác giả: Tô Ngọc Nam Khang</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
